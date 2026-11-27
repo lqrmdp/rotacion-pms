@@ -44,6 +44,15 @@ export const APP_URL = "https://lqrmdp.github.io/rotacion-pms/";
 export const PMS = ["Jorge García","Facundo Stiefkens","Maricielo Pereyra","Alejandro Gutiérrez","Cristian Medina","Paola Bello"];
 export const ANCHOR = "2026-07-24"; // viernes en que inicia Jorge García
 
+// Feriados conocidos de antemano. Cuando la rotación llega a una de
+// estas fechas (AAAA-MM-DD), se salta sola — sin que nadie tenga que
+// entrar ese día a marcarla. Esta constante solo define el documento
+// inicial; para agregar o quitar fechas en la rotación ya en marcha,
+// edita el array `feriadosProgramados` directamente en Firestore
+// (Datos → rotacion-pms → estado).
+export const FERIADOS_PROGRAMADOS = [];
+
 export const ESTADO_INICIAL = {
-  pms: PMS, anchor: ANCHOR, turn: 0, overrides: {}, history: [], proposals: []
+  pms: PMS, anchor: ANCHOR, turn: 0, overrides: {}, history: [], proposals: [],
+  feriadosProgramados: FERIADOS_PROGRAMADOS
 };

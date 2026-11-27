@@ -73,7 +73,9 @@ function leerEstado() {
     pms:       (f.pms.arrayValue.values || []).map(function (v) { return v.stringValue; }),
     turn:      Number(f.turn.integerValue || 0),
     overrides: (f.overrides.mapValue && f.overrides.mapValue.fields) || {},
-    history:   (f.history.arrayValue && f.history.arrayValue.values) || []
+    history:   (f.history.arrayValue && f.history.arrayValue.values) || [],
+    feriados:  (f.feriadosProgramados && f.feriadosProgramados.arrayValue && f.feriadosProgramados.arrayValue.values || [])
+                 .map(function (v) { return v.stringValue; })
   };
 }
 
@@ -84,12 +86,23 @@ function asignadoIdx(s, turn) {
 }
 
 /** Mismo criterio que rotacion.js en la web: ancla + una semana por
-    cada viernes ya resuelto. No depende de la fecha de hoy: por eso
-    un viernes sin marcar no se pierde ni hace que el aviso se calle. */
+    cada viernes ya resuelto, saltando también los feriados programados
+    que todavía no hayan llegado. No depende de la fecha de hoy: por
+    eso un viernes sin marcar no se pierde ni hace que el aviso se calle. */
 function fechaTurnoActivo(s) {
-  var d = new Date(s.anchor + 'T12:00:00');
-  d.setDate(d.getDate() + 7 * s.history.length);
-  return d;
+  var fecha = new Date(s.anchor + 'T12:00:00');
+  var histIdx = 0;
+
+  while (true) {
+    if (histIdx < s.history.length) {
+      histIdx++;
+    } else if (s.feriados.indexOf(iso(fecha)) !== -1) {
+      // feriado programado: se salta solo, sin registro real.
+    } else {
+      return fecha;
+    }
+    fecha.setDate(fecha.getDate() + 7);
+  }
 }
 
 // ─── Google Chat ────────────────────────────────────────────────────

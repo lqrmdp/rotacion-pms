@@ -57,6 +57,8 @@ Prioridades: **P1** = si falla, no se libera · **P2** = deseable, no bloqueante
 | G1 | Viernes vencido | Deja pasar un viernes sin marcar nada, o simula un `anchor` antiguo | El chip cambia a «⚠️ Vencido» (rojo) y aparece el aviso bajo los botones. La fecha mostrada es la del viernes que se saltó, no la de hoy | P1 |
 | G2 | No se pierde el turno | Marca ese viernes vencido como realizada o feriado | Se registra con su fecha real, no con la de hoy. La tarjeta avanza al siguiente viernes con normalidad | P1 |
 | G3 | El aviso semanal también lo nota | Con un turno vencido, ejecuta `avisoSemanal` a mano | Llega el mensaje ⚠️ de «pendiente de una semana anterior», no silencio | P1 |
+| G4 | Feriado programado | Agrega una fecha futura cercana a `feriadosProgramados` en Firestore y deja que la rotación la alcance (o simúlalo con un historial corto) | El riel muestra esa fecha tachada como «Sin sesión · feriado» sin que nadie la haya marcado. No aparece en el Historial | P1 |
+| G5 | El feriado programado no desordena lo demás | Tras G4, revisa las semanas antes y después | Las semanas normales de por medio no se ven afectadas; el turno activo solo avanza hasta tocar la fecha programada | P1 |
 
 ## D · Varias personas a la vez
 

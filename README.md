@@ -30,8 +30,17 @@ Todo lo editable vive en `js/config.js`:
 - `firebaseConfig` — pega aquí los valores de tu proyecto (Firebase console → ⚙️ Configuración del proyecto → tus apps → Config). **Mientras siga en `TU_API_KEY` la app carga y se ve bien, pero muestra el error de conexión y no guarda nada.**
 - `PMS` — la lista de personas en la rotación.
 - `ANCHOR` — viernes en que arranca la rotación (dato de referencia).
+- `FERIADOS_PROGRAMADOS` — solo define el documento inicial; ver abajo.
 
 Los datos se guardan en un único documento: colección `rotacion-pms`, documento `estado`.
+
+### Feriados conocidos de antemano
+
+Fechas como Navidad o Año Nuevo se saben con meses de anticipación, y el sistema las puede recibir desde ya: cuando la rotación llega a una fecha del array `feriadosProgramados` (dentro del documento `estado`), se salta sola — sin que nadie tenga que entrar ese día a marcarla.
+
+Para agregar o quitar una fecha en la rotación ya en marcha, edita el array directamente en Firestore (Datos → `rotacion-pms` → `estado` → campo `feriadosProgramados`), como una lista de textos `"AAAA-MM-DD"`. No hace falta tocar código ni volver a desplegar.
+
+Estos feriados **no generan un registro real en el historial** — a diferencia de pulsar "Registrar viernes sin sesión" a mano, que sí queda guardado con quién lo marcó y cuándo. Son dos mecanismos para lo mismo (el viernes se salta y nadie pierde su turno): uno manual con rastro de auditoría, otro automático y silencioso. Si quieres que una fecha quede en el historial con nombre y hora, regístrala a mano el día que corresponda en vez de agregarla a esta lista.
 
 ## Estructura
 
