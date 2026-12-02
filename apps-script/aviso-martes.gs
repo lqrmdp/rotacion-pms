@@ -105,6 +105,13 @@ function fechaTurnoActivo(s) {
   }
 }
 
+// ─── Fechas ─────────────────────────────────────────────────────────
+function iso(d) {
+  const mes = ('0' + (d.getMonth() + 1)).slice(-2);
+  const dia = ('0' + d.getDate()).slice(-2);
+  return d.getFullYear() + '-' + mes + '-' + dia;
+}
+
 // ─── Google Chat ────────────────────────────────────────────────────
 function enviar(texto) {
   const resp = UrlFetchApp.fetch(WEBHOOK, {
